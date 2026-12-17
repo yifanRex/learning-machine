@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prism · Learning Machine design gallery</title>
+  <link rel="stylesheet" href="/public/styles.css" />
+  <link rel="stylesheet" href="/gallery/gallery.css" />
+</head>
+<body>
+  <div class="gallery-shell">
+    <aside class="gallery-nav" aria-label="Gallery navigation">
+      <a class="gallery-brand" href="#top" aria-label="Prism home">
+        <span class="sup-mark" aria-hidden="true"><span class="sup-sq"></span><span class="sup-bar"></span></span>
+        <span>
+          <strong>Prism</strong>
+          <small>Learning Machine</small>
+        </span>
+      </a>
+      <nav>
+        <a href="#tokens">Color tokens</a>
+        <a href="#typography">Typography</a>
+        <a href="#primitives">Primitives</a>
+        <a href="#buttons">Buttons</a>
+        <a href="#forms">Forms</a>
+        <a href="#dialogue">Dialogue</a>
+        <a href="#brief">Brief cards</a>
+        <a href="#composer">Composer</a>
+        <a href="#overlays">Overlays</a>
+      </nav>
+      <button id="themeToggle" class="ctrl-toggle gallery-theme-toggle" type="button">
+        <span class="sup-theme-icon" aria-hidden="true"></span>
+        <span id="themeLabel">Dark canvas</span>
+      </button>
+    </aside>
+
+    <main id="top" class="gallery-main">
+      <header class="gallery-hero">
+        <div class="sup-composition" aria-hidden="true">
+          <span class="comp-rect"></span><span class="comp-circle"></span><span class="comp-line"></span>
+        </div>
+        <p class="eyebrow">Component gallery / design tokens</p>
+        <h1>Editorial Warmth + Malevich Suprematism</h1>
+        <p class="hero-copy">A copyable reference for the interface system used by the Learning Machine workbench: linen and obsidian canvases, geometric accents, editorial serif headings, compact mono controls, hairlines and borderless information cards.</p>
+        <div class="hero-actions">
+          <button class="btn-suprematist btn-sup-sm" type="button" data-copy-snippet="snippet-install">
+            <span>Copy setup</span>
+            <svg class="icon-svg" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 5h8v8H5zM3 3h8M3 3v8" /></svg>
+          </button>
+          <a class="text-link" href="https://app.devin.ai/sessions/80488add09ef498b8cd32645922fcea6">Request changes</a>
+        </div>
+      </header>
+
+      <section id="tokens" class="gallery-section">
+        <div class="section-heading">
+          <span class="sec-num">01</span>
+          <div>
+            <h2>Color tokens</h2>
+            <p>CSS custom properties defined in <code>workbench/public/styles.css</code>. Values switch with <code>html[data-theme]</code>.</p>
+          </div>
+        </div>
+        <div class="theme-matrix-controls" role="group" aria-label="Swatch theme">
+          <button class="mode-btn active-learn" type="button" data-swatch-theme="light"><span class="geo-prim geo-square"></span>LIGHT</button>
+          <button class="mode-btn" type="button" data-swatch-theme="dark"><span class="geo-prim geo-circle"></span>DARK</button>
+        </div>
+        <div id="tokenGroups" class="token-groups"></div>
+      </section>
+
+      <section id="typography" class="gallery-section">
+        <div class="section-heading">
+          <span class="sec-num">02</span>
+          <div>
+            <h2>Typography tokens</h2>
+            <p>Three font-family tokens anchor the system. Size and line-height are component-level styles rather than global scale variables.</p>
+          </div>
+        </div>
+        <div class="type-grid">
+          <article class="type-card">
+            <div class="type-meta"><code>--font-serif</code><button type="button" class="copy-mini" data-copy-text='--font-serif: "Instrument Serif", "Playfair Display", "Songti SC", "STSong", "Noto Serif SC", Georgia, serif;'>Copy</button></div>
+            <p class="type-sample serif">Editorial clarity for titles, numerals and quiet emphasis.</p>
+            <dl><dt>Used by</dt><dd>Brand, start title, brief title, section numerals and modal headings</dd></dl>
+          </article>
+          <article class="type-card">
+            <div class="type-meta"><code>--font-sans</code><button type="button" class="copy-mini" data-copy-text='--font-sans: "Inter", -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;'>Copy</button></div>
+            <p class="type-sample sans">Readable interface prose across Chinese and English.</p>
+            <dl><dt>Used by</dt><dd>Body text, inputs, dialogue turns, cards and descriptions</dd></dl>
+          </article>
+          <article class="type-card">
+            <div class="type-meta"><code>--font-mono</code><button type="button" class="copy-mini" data-copy-text='--font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;'>Copy</button></div>
+            <p class="type-sample mono">LEARN / LEARNED · 01:00–24:00</p>
+            <dl><dt>Used by</dt><dd>Labels, counts, badges, actions, statistics, file paths and code</dd></dl>
+          </article>
+        </div>
+        <div class="usage-panel">
+          <div class="usage-heading"><h3>Type scale in use</h3><button type="button" class="copy-mini" data-copy-snippet="snippet-type">Copy CSS</button></div>
+          <div class="type-scale-table">
+            <div><span class="scale-sample scale-hero">New Topic / Thought / Mind</span><code>34px / 1.2 · serif</code></div>
+            <div><span class="scale-sample scale-title">Session Brief</span><code>20px · serif</code></div>
+            <div><span class="scale-sample scale-body">Dialogue body copy with generous leading.</span><code>15.5px / 1.8 · sans</code></div>
+            <div><span class="scale-sample scale-label">REQUIRED</span><code>11px · mono · tracked</code></div>
+            <div><span class="scale-sample scale-micro">READY</span><code>9.5px · mono · uppercase</code></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="primitives" class="gallery-section">
+        <div class="section-heading">
+          <span class="sec-num">03</span>
+          <div>
+            <h2>Geometric primitives</h2>
+            <p>Pure squares, circles, bars and hairlines. They are structural signifiers, not decoration.</p>
+          </div>
+        </div>
+        <div class="specimen-grid">
+          <article class="component-card wide">
+            <div class="component-preview primitive-demo">
+              <span class="sup-mark"><span class="sup-sq"></span><span class="sup-bar"></span></span>
+              <span class="geo-prim geo-square primitive-red"></span>
+              <span class="geo-prim geo-circle primitive-blue"></span>
+              <span class="comp-rect"></span>
+              <span class="comp-circle"></span>
+              <span class="comp-line"></span>
+              <span class="loading-sq"></span>
+              <span class="sup-theme-icon"></span>
+            </div>
+            <div class="usage-heading"><h3>Primitive markup</h3><button type="button" class="copy-mini" data-copy-snippet="snippet-primitives">Copy HTML</button></div>
+          </article>
+          <article class="component-card">
+            <div class="component-preview">
+              <div class="brand"><span class="sup-mark"><span class="sup-sq"></span><span class="sup-bar"></span></span><span class="brand-name">Learning Machine</span></div>
+            </div>
+            <div class="usage-heading"><h3>Brand mark</h3><button type="button" class="copy-mini" data-copy-snippet="snippet-brand">Copy HTML</button></div>
+          </article>
+          <article class="component-card">
+            <div class="component-preview">
+              <div class="sup-composition"><span class="comp-rect"></span><span class="comp-circle"></span><span class="comp-line"></span></div>
+            </div>
+            <div class="usage-heading"><h3>Section composition</h3><button type="button" class="copy-mini" data-copy-snippet="snippet-composition">Copy HTML</button></div>
+          </article>
+        </div>
+      </section>
+
+      <section id="buttons" class="gallery-section">
+        <div class="section-heading">
+          <span class="sec-num">04</span>
+          <div>
+            <h2>Buttons and controls</h2>
+            <p>Compact mono labels, square geometry, restrained state changes and almost no radius.</p>
+          </div>
+        </div>
+        <div class="specimen-grid">
+          <article class="component-card wide">
+            <div class="component-preview row-wrap">
+              <button type="button" class="nav-btn"><svg class="icon-svg" viewBox="0 0 16 16"><path d="M8 3v10M3 8h10" /></svg><span>New topic</span></button>
+              <button type="button" class="nav-btn"><span>Archive</span><span class="mono-count">12</span></button>
+              <button type="button" class="ctrl-toggle"><span class="lang-opt active">ZH</span><span class="lang-slash">/</span><span class="lang-opt">EN</span></button>
+              <button type="button" class="ctrl-toggle theme-toggle"><span class="sup-theme-icon"></span></button>
+            </div>
+            <div class="usage-heading"><h3>Navigation and utility controls</h3><button type="button" class="copy-mini" data-copy-snippet="snippet-navbuttons">Copy HTML</button></div>
+          </article>
+          <article class="component-card wide">
+            <div class="component-preview">
+              <div class="mode-switcher" role="group" aria-label="Mode Switch">
+                <button type="button" class="mode-btn active-learn"><span class="geo-prim geo-square"></span><span class="mode-label">LEARN</span></button>
+                <button type="button" class="mode-btn"><span class="geo-prim geo-circle"></span><span class="mode-label">LEARNED</span><span class="ready-badge">READY</span></button>
+              </div>
+            </div>
+            <div class="usage-heading"><h3>Mode switcher</h3><button type="button" class="copy-mini" data-copy-snippet="snippet-mode">Copy HTML</button></div>
+          </article>
+          <article class="component-card">
+            <div class="component-preview column-center">
+              <button type="button" class="btn-suprematist"><span>Start / START</span><svg class="icon-svg" viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4" /></svg></button>
+              <button type="button" class="btn-suprematist btn-sup-sm"><span>Small action</span></button>
+              <button type="button" class="btn-suprematist btn-sup-sm" disabled><span>Disabled</span></button>
+            </div>
+            <div class="usage-heading"><h3>Primary suprematist button</h3><button type="button" class="copy-mini" data-copy-snippet="snippet-primarybutton">Copy HTML</button></div>
+          </article>
+          <article class="component-card">
+            <div class="component-preview row-wrap">
+              <button type="button" class="specimen-btn"><span class="spec-idx">01</span><span>Asset allocation</span></button>
+              <button type="button" class="specimen-btn"><span class="spec-idx">02</span><span>Architecture</span></button>
+            </div>
+            <div class="usage-heading"><h3>Preset specimen chips</h3><button type="button" class="copy-mini" data-copy-snippet="snippet-specimen">Copy HTML</button></div>
+          </article>
+          <article class="component-card wide">
+            <div class="component-preview row-wrap">
+              <button type="button" class="act-btn"><svg class="icon-svg-sm" viewBox="0 0 12 12"><path d="M6 2v8M2 6h8" /></svg>Add</button>
+              <button type="button" class="act-btn act-primary">Save</button>
+              <button type="button" class="act-btn act-confirm"><svg class="icon-svg-sm" viewBox="0 0 12 12"><path d="M2 6.5l2.5 2.5L10 3" /></svg>Confirm</button>
+              <button type="button" class="act-btn act-reject"><svg class="icon-svg-sm" viewBox="0 0 12 12"><path d="M2.5 2.5l7 7M9.5 2.5l-7 7" /></svg>Reject</button>
+              <button type="button" class="pod-send-btn"><span>Send</span><svg class="icon-svg" viewBox="0 0 16 16"><path d="M2.5 8h11M9.5 4l4 4-4 4" /></svg></button>
+            </div>
+            <div class="usage-heading"><h3>Inline action variants</h3><button type="button" class="copy-mini" data-copy-snippet="snippet-actions">Copy HTML</button></div>
+          </article>
+        </div>
+      </section>
+
+      <section id="forms" class="gallery-section">
+        <div class="section-heading">
+          <span class="sec-num">05</span>
+          <div>
+            <h2>Form controls</h2>
+            <p>One-pixel borders, mono metadata labels and direct focus states.</p>
+          </div>
+        </div>
+        <div class="specimen-grid">
+          <article class="component-card wide">
+            <div class="component-preview form-demo">
+              <div class="field-block"><label><span>Topic / TOPIC</span><span class="req-mark">REQUIRED</span></label><input type="text" placeholder="Personal investment allocation" /></div>
+              <div class="field-block"><label><span>Question / QUESTION</span><span class="opt-mark">OPTIONAL</span></label><textarea rows="3" placeholder="Begin with a question…"></textarea></div>
+              <div class="field-block"><label><span>Category</span></label><select><option>Fact / situation</option><option>Hard constraint</option><option>Goal / preference</option></select></div>
+            </div>
+            <div class="usage-heading"><h3>Editorial form fields</h3><button type="button" class="copy-mini" data-copy-snippet="snippet-fields">Copy HTML</button></div>
+          </article>
+          <article class="component-card">
+            <div class="component-preview">
+              <form class="inline-add-form"><select class="input-compact"><option>Fact</option><option>Constraint</option></select><input class="input-compact" type="text" placeholder="Add known information…" /><button type="button" class="act-btn act-primary">Save</button></form>
+            </div>
+            <div class="usage-heading"><h3>Compact inline form</h3><button type="button" class="copy-mini" data-copy-snippet="snippet-inlineform">Copy HTML</button></div>
+          </article>
+          <article class="component-card">
+            <div class="component-preview">
+              <div class="provider-options">
+                <label class="radio-card"><input type="radio" checked name="demo-provider" /><div><strong>Devin CLI</strong><p>Local non-interactive direct call.</p></div></label>
+                <label class="radio-card"><input type="radio" name="demo-provider" /><div><strong>OpenAI compatible API</strong><p>OpenAI, DeepSeek, OpenRouter or Ollama.</p></div></label>
+              </div>
+            </div>
+            <div class="usage-heading"><h3>Radio cards</h3><button type="button" class="copy-mini" data-copy-snippet="snippet-radiocard">Copy HTML</button></div>
+          </article>
+        </div>
+      </section>
+
+      <section id="dialogue" class="gallery-section">
+        <div class="section-heading">
+          <span class="sec-num">06</span>
+          <div>
+            <h2>Dialogue stream</h2>
+            <p>Assistant prose sits directly on the canvas; user input becomes a subtle secondary-surface block.</p>
+          </div>
+        </div>
+        <div class="specimen-grid">
+          <article class="component-card wide">
+            <div class="component-preview dialogue-demo">
+              <article class="turn-item turn-assistant"><div class="turn-prose"><p>What decision would this system need to support every week, and what evidence would change your mind?</p></div></article>
+              <article class="turn-item turn-user"><div class="turn-prose"><p>It should help me separate durable preferences from temporary constraints.</p></div></article>
+              <div class="mode-divider">LEARNED</div>
+              <article class="turn-item turn-assistant"><div class="loading-indicator"><span class="loading-sq"></span><span>Generating response…</span></div></article>
+            </div>
+            <div class="usage-heading"><h3>Message turns and mode divider</h3><button type="button" class="copy-mini" data-copy-snippet="snippet-dialogue">Copy HTML</button></div>
+          </article>
+        </div>
+      </section>
+
+      <section id="brief" class="gallery-section">
+        <div class="section-heading">
+          <span class="sec-num">07</span>
+          <div>
+            <h2>Session brief components</h2>
+            <p>Borderless sections use whitespace, asymmetric color bars and small uppercase state tags.</p>
+          </div>
+        </div>
+        <div class="specimen-grid">
+          <article class="component-card">
+            <div class="component-preview">
+              <div class="question-stack">
+                <div class="q-block"><span class="q-label">Topic</span><div class="q-val">System architecture design</div></div>
+                <div class="q-block q-block-reframed"><span class="q-label">Core question</span><div class="q-val">Which constraints are fixed for the next release?</div></div>
+              </div>
+            </div>
+            <div class="usage-heading"><h3>Question blocks</h3><button type="button" class="copy-mini" data-copy-snippet="snippet-qblocks">Copy HTML</button></div>
+          </article>
+          <article class="component-card wide">
+            <div class="component-preview column-stretch">
+              <div class="brief-item bar-ultramarine"><div class="item-top"><div class="item-main"><span class="cat-tag">[Fact]</span><span>Latency budget is 120 ms.</span><span class="state-tag tag-ultramarine">UPD</span></div><div class="item-actions"><button type="button" class="act-btn">Edit</button></div></div><div class="item-sub">Basis: user interview, 2026-12-17</div></div>
+              <div class="brief-item bar-vermilion"><div class="item-top"><div class="item-main"><span class="cat-tag">[Constraint]</span><span>No external queue dependency.</span><span class="state-tag tag-vermilion">NEW</span></div></div></div>
+              <div class="brief-item bar-ochre"><div class="item-top"><div class="item-main"><span>The team prefers operational simplicity over throughput.</span></div><div class="item-actions"><button type="button" class="act-btn act-confirm">Confirm</button><button type="button" class="act-btn act-reject">Reject</button></div></div></div>
+              <div class="brief-item bar-ink"><div class="revision-line"><span class="revision-old">Prototype first</span><span class="revision-sep">/</span><span>Measure before building</span></div></div>
+            </div>
+            <div class="usage-heading"><h3>Brief items and revision line</h3><button type="button" class="copy-mini" data-copy-snippet="snippet-briefitems">Copy HTML</button></div>
+          </article>
+          <article class="component-card">
+            <div class="component-preview brief-header-demo">
+              <div class="brief-header"><div><h2 class="brief-title">Session Brief</h2><p class="brief-filepath">.learning-machine/architecture.md</p></div><div class="brief-stats"><span class="stat-item"><em>Known</em> <b>8</b></span><span class="stat-item"><em>Infer</em> <b>3</b></span><span class="stat-item"><em>Threads</em> <b>2</b></span></div></div>
+              <div class="sec-head"><div class="sec-title-group"><span class="sec-num">02</span><h3 class="sec-title">Known</h3></div><button type="button" class="act-btn"><svg class="icon-svg-sm" viewBox="0 0 12 12"><path d="M6 2v8M2 6h8" /></svg>Add</button></div>
+            </div>
+            <div class="usage-heading"><h3>Brief header and section heading</h3><button type="button" class="copy-mini" data-copy-snippet="snippet-briefhead">Copy HTML</button></div>
+          </article>
+        </div>
+      </section>
+
+      <section id="composer" class="gallery-section">
+        <div class="section-heading">
+          <span class="sec-num">08</span>
+          <div>
+            <h2>Floating composer</h2>
+            <p>A bordered input pod with a shadow, mode status in the footer and an optional quick-prompt strip.</p>
+          </div>
+        </div>
+        <div class="specimen-grid">
+          <article class="component-card wide">
+            <div class="component-preview composer-demo">
+              <div class="quick-prompt-bar"><span class="quick-prompt-label">Insert pending question:</span><button type="button" class="quick-fill-btn"><span>Which constraints are fixed?</span><svg class="icon-svg" viewBox="0 0 16 16"><path d="M4 12L12 4M6 4h6v6" /></svg></button></div>
+              <form class="input-pod"><div class="pod-top-controls"><button type="button" class="pod-expand-btn"><svg class="icon-svg" viewBox="0 0 16 16"><path d="M10 2h4v4M14 2L9.5 6.5M6 14H2v-4M2 14l4.5-4.5" /></svg></button></div><textarea rows="3" placeholder="Type your response or context…"></textarea><div class="pod-footer"><div class="pod-status"><span class="geo-prim geo-square" style="background: var(--sup-vermilion)"></span><span class="pod-mode-text">LEARN · Interview</span></div><button type="button" class="pod-send-btn"><span>Send</span><svg class="icon-svg" viewBox="0 0 16 16"><path d="M2.5 8h11M9.5 4l4 4-4 4" /></svg></button></div></form>
+            </div>
+            <div class="usage-heading"><h3>Quick prompt and input pod</h3><button type="button" class="copy-mini" data-copy-snippet="snippet-composer">Copy HTML</button></div>
+          </article>
+        </div>
+      </section>
+
+      <section id="overlays" class="gallery-section">
+        <div class="section-heading">
+          <span class="sec-num">09</span>
+          <div>
+            <h2>Modals, markdown and history</h2>
+            <p>Overlay cards use the canvas color, a strong top rule and compact mono actions.</p>
+          </div>
+        </div>
+        <div class="specimen-grid">
+          <article class="component-card wide modal-demo">
+            <div class="component-preview">
+              <div class="modal-card"><div class="modal-header"><h3>Engine configuration</h3><button type="button" class="btn-icon-close"><svg class="icon-svg" viewBox="0 0 16 16"><path d="M3 3l10 10M13 3L3 13" /></svg></button></div><div class="modal-body"><p class="modal-hint">Choose how the workbench calls a model.</p><div class="provider-options"><label class="radio-card"><input type="radio" checked name="modal-demo" /><div><strong>Devin CLI</strong><p>Zero API key setup.</p></div></label></div><div class="modal-footer"><button type="button" class="act-btn">Cancel</button><button type="button" class="act-btn act-primary">Save</button></div></div></div>
+            </div>
+            <div class="usage-heading"><h3>Modal card</h3><button type="button" class="copy-mini" data-copy-snippet="snippet-modal">Copy HTML</button></div>
+          </article>
+          <article class="component-card">
+            <div class="component-preview"><div class="md-preview-box"># Session Brief
+
+## Known
+- Latency budget is 120 ms.
+
+## Threads
+- Compare queueless design.</div></div>
+            <div class="usage-heading"><h3>Markdown preview</h3><button type="button" class="copy-mini" data-copy-snippet="snippet-markdown">Copy HTML</button></div>
+          </article>
+          <article class="component-card">
+            <div class="component-preview"><div class="history-list"><div class="history-item"><span>Personal asset allocation</span><button type="button" class="act-btn">Load</button></div><div class="history-item"><span>System architecture design</span><button type="button" class="act-btn">Load</button></div></div></div>
+            <div class="usage-heading"><h3>History items</h3><button type="button" class="copy-mini" data-copy-snippet="snippet-history">Copy HTML</button></div>
+          </article>
+        </div>
+      </section>
+
+      <footer class="gallery-footer">
+        <span>Source: <code>workbench/public/styles.css</code> and <code>workbench/public/index.html</code></span>
+        <a href="https://app.devin.ai/sessions/80488add09ef498b8cd32645922fcea6">Request changes in the managing session</a>
+      </footer>
+    </main>
+  </div>
+
+  <script type="text/plain" id="snippet-install"><link rel="stylesheet" href="/styles.css" />
+<!-- In this repository the source file is workbench/public/styles.css -->
+<html data-theme="light"> <!-- or dark -->
+  <body class="app-shell">…</body>
+</html></script>
+  <script type="text/plain" id="snippet-type">.hero-title {
+  font-family: var(--font-serif);
+  font-size: 34px;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+.body-copy {
+  font-family: var(--font-sans);
+  font-size: 15.5px;
+  line-height: 1.8;
+}
+
+.micro-label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}</script>
+  <script type="text/plain" id="snippet-primitives"><span class="sup-mark" aria-hidden="true">
+  <span class="sup-sq"></span><span class="sup-bar"></span>
+</span>
+<span class="geo-prim geo-square" aria-hidden="true"></span>
+<span class="geo-prim geo-circle" aria-hidden="true"></span>
+<span class="comp-rect" aria-hidden="true"></span>
+<span class="comp-circle" aria-hidden="true"></span>
+<span class="comp-line" aria-hidden="true"></span>
+<span class="loading-sq" aria-hidden="true"></span></script>
+  <script type="text/plain" id="snippet-brand"><div class="brand">
+  <span class="sup-mark" aria-hidden="true">
+    <span class="sup-sq"></span><span class="sup-bar"></span>
+  </span>
+  <span class="brand-name">Learning Machine</span>
+</div></script>
+  <script type="text/plain" id="snippet-composition"><div class="sup-composition" aria-hidden="true">
+  <span class="comp-rect"></span>
+  <span class="comp-circle"></span>
+  <span class="comp-line"></span>
+</div></script>
+  <script type="text/plain" id="snippet-navbuttons"><button class="nav-btn" type="button">
+  <svg class="icon-svg" viewBox="0 0 16 16"><path d="M8 3v10M3 8h10" /></svg>
+  <span>New topic</span>
+</button>
+<button class="ctrl-toggle" type="button">
+  <span class="lang-opt active">ZH</span><span class="lang-slash">/</span><span class="lang-opt">EN</span>
+</button>
+<button class="ctrl-toggle theme-toggle" type="button"><span class="sup-theme-icon"></span></button></script>
+  <script type="text/plain" id="snippet-mode"><div class="mode-switcher" role="group" aria-label="Mode Switch">
+  <button type="button" class="mode-btn active-learn">
+    <span class="geo-prim geo-square"></span><span class="mode-label">LEARN</span>
+  </button>
+  <button type="button" class="mode-btn">
+    <span class="geo-prim geo-circle"></span><span class="mode-label">LEARNED</span>
+    <span class="ready-badge">READY</span>
+  </button>
+</div></script>
+  <script type="text/plain" id="snippet-primarybutton"><button type="button" class="btn-suprematist">
+  <span>Start / START</span>
+  <svg class="icon-svg" viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4" /></svg>
+</button>
+<button type="button" class="btn-suprematist btn-sup-sm">Small action</button>
+<button type="button" class="btn-suprematist btn-sup-sm" disabled>Disabled</button></script>
+  <script type="text/plain" id="snippet-specimen"><button type="button" class="specimen-btn">
+  <span class="spec-idx">01</span><span>Asset allocation</span>
+</button></script>
+  <script type="text/plain" id="snippet-actions"><button type="button" class="act-btn">Add</button>
+<button type="button" class="act-btn act-primary">Save</button>
+<button type="button" class="act-btn act-confirm">Confirm</button>
+<button type="button" class="act-btn act-reject">Reject</button>
+<button type="button" class="pod-send-btn"><span>Send</span></button></script>
+  <script type="text/plain" id="snippet-fields"><div class="field-block">
+  <label for="topic"><span>Topic / TOPIC</span><span class="req-mark">REQUIRED</span></label>
+  <input id="topic" type="text" placeholder="Personal investment allocation" />
+</div>
+<div class="field-block">
+  <label for="question"><span>Question / QUESTION</span><span class="opt-mark">OPTIONAL</span></label>
+  <textarea id="question" rows="3" placeholder="Begin with a question…"></textarea>
+</div></script>
+  <script type="text/plain" id="snippet-inlineform"><form class="inline-add-form">
+  <select class="input-compact"><option>Fact</option><option>Constraint</option></select>
+  <input class="input-compact" type="text" placeholder="Add known information…" />
+  <button type="submit" class="act-btn act-primary">Save</button>
+</form></script>
+  <script type="text/plain" id="snippet-radiocard"><label class="radio-card">
+  <input type="radio" name="provider" checked />
+  <div><strong>Devin CLI</strong><p>Local non-interactive direct call.</p></div>
+</label></script>
+  <script type="text/plain" id="snippet-dialogue"><article class="turn-item turn-assistant">
+  <div class="turn-prose"><p>Assistant prose sits directly on the canvas.</p></div>
+</article>
+<article class="turn-item turn-user">
+  <div class="turn-prose"><p>User input uses the secondary surface.</p></div>
+</article>
+<div class="mode-divider">LEARNED</div>
+<div class="loading-indicator"><span class="loading-sq"></span><span>Generating response…</span></div></script>
+  <script type="text/plain" id="snippet-qblocks"><div class="question-stack">
+  <div class="q-block"><span class="q-label">Topic</span><div class="q-val">System architecture design</div></div>
+  <div class="q-block q-block-reframed"><span class="q-label">Core question</span><div class="q-val">Which constraints are fixed?</div></div>
+</div></script>
+  <script type="text/plain" id="snippet-briefitems"><div class="brief-item bar-ultramarine">
+  <div class="item-top">
+    <div class="item-main"><span class="cat-tag">[Fact]</span><span>Latency budget is 120 ms.</span></div>
+    <div class="item-actions"><button type="button" class="act-btn">Edit</button></div>
+  </div>
+  <div class="item-sub">Basis: user interview</div>
+</div>
+<div class="brief-item bar-vermilion">…constraint…</div>
+<div class="brief-item bar-ochre">…inference…</div>
+<div class="brief-item bar-ink"><div class="revision-line"><span class="revision-old">Old</span><span class="revision-sep">/</span><span>New</span></div></div></script>
+  <script type="text/plain" id="snippet-briefhead"><div class="brief-header">
+  <div><h2 class="brief-title">Session Brief</h2><p class="brief-filepath">.learning-machine/topic.md</p></div>
+  <div class="brief-stats"><span class="stat-item"><em>Known</em> <b>8</b></span></div>
+</div>
+<div class="sec-head"><div class="sec-title-group"><span class="sec-num">02</span><h3 class="sec-title">Known</h3></div></div></script>
+  <script type="text/plain" id="snippet-composer"><div class="quick-prompt-bar">
+  <span class="quick-prompt-label">Insert pending question:</span>
+  <button type="button" class="quick-fill-btn">Which constraints are fixed?</button>
+</div>
+<form class="input-pod">
+  <textarea rows="3" placeholder="Type your response or context…"></textarea>
+  <div class="pod-footer">
+    <div class="pod-status"><span class="geo-prim geo-square"></span><span class="pod-mode-text">LEARN</span></div>
+    <button type="submit" class="pod-send-btn"><span>Send</span></button>
+  </div>
+</form></script>
+  <script type="text/plain" id="snippet-modal"><div class="modal-backdrop">
+  <div class="modal-card">
+    <div class="modal-header"><h3>Engine configuration</h3><button class="btn-icon-close">×</button></div>
+    <div class="modal-body">
+      <p class="modal-hint">Choose how the workbench calls a model.</p>
+      <div class="modal-footer"><button class="act-btn">Cancel</button><button class="act-btn act-primary">Save</button></div>
+    </div>
+  </div>
+</div></script>
+  <script type="text/plain" id="snippet-markdown"><div class="md-preview-box"># Session Brief
+
+## Known
+- Latency budget is 120 ms.</div></script>
+  <script type="text/plain" id="snippet-history"><div class="history-list">
+  <div class="history-item"><span>Personal asset allocation</span><button class="act-btn">Load</button></div>
+</div></script>
+  <script src="/gallery/gallery.js"></script>
+</body>
+</html>
