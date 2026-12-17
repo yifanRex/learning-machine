@@ -197,6 +197,12 @@ function initSwatchTheme() {
   });
 }
 
+function initDemoForms() {
+  document.querySelectorAll('.component-preview form').forEach((form) => {
+    form.addEventListener('submit', (event) => event.preventDefault());
+  });
+}
+
 function initNavSpy() {
   const links = [...document.querySelectorAll('.gallery-nav nav a')];
   const sections = links
@@ -214,5 +220,6 @@ function initNavSpy() {
 initTheme();
 initCopy();
 initSwatchTheme();
+initDemoForms();
 initNavSpy();
 renderTokens();
