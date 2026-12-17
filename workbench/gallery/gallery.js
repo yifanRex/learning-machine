@@ -138,14 +138,30 @@ function renderTokens() {
   `).join('');
 }
 
+function storageGet(key) {
+  try {
+    return localStorage.getItem(key);
+  } catch (error) {
+    return null;
+  }
+}
+
+function storageSet(key, value) {
+  try {
+    localStorage.setItem(key, value);
+  } catch (error) {
+    // The theme still changes for this page view when storage is unavailable.
+  }
+}
+
 function applyTheme(theme) {
   root.setAttribute('data-theme', theme);
-  localStorage.setItem('prism_theme', theme);
+  storageSet('prism_theme', theme);
   themeLabel.textContent = theme === 'light' ? 'Dark canvas' : 'Light canvas';
 }
 
 function initTheme() {
-  const stored = localStorage.getItem('prism_theme');
+  const stored = storageGet('prism_theme');
   const preferred = stored || 'light';
   applyTheme(preferred);
   themeToggle.addEventListener('click', () => {
