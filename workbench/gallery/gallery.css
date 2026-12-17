@@ -27,6 +27,13 @@ a {
   display: flex;
   flex-direction: column;
   gap: 28px;
+  overflow-y: auto;
+}
+
+.gallery-brand,
+.gallery-nav nav,
+.gallery-theme-toggle {
+  flex-shrink: 0;
 }
 
 .gallery-brand {
