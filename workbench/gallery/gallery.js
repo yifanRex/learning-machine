@@ -97,9 +97,18 @@ function fallbackCopy(text, finish) {
   area.style.opacity = '0';
   document.body.appendChild(area);
   area.select();
-  document.execCommand('copy');
+  let copied = false;
+  try {
+    copied = document.execCommand('copy');
+  } catch (error) {
+    copied = false;
+  }
   area.remove();
-  finish();
+  if (copied) {
+    finish();
+  } else {
+    toast('Copy failed');
+  }
 }
 
 function toast(message) {
